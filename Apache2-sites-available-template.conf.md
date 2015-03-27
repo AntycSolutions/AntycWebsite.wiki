@@ -3,17 +3,17 @@
         ServerAlias <url>
         ServerAdmin <admin@email>
 
-        Alias /favicon.ico /home/<user>/public_html/<url>/AntycWebsite/static/PerfectArchLogo.jpg
+        #Alias /favicon.ico /home/<user>/public_html/<url>/AntycWebsite/static/PerfectArchLogo.jpg
 
-        Alias /media/ /home/<user>/public_html/<url>/AntycWebsite/media/
+        #Alias /media/ /home/<user>/public_html/<url>/AntycWebsite/media/
         Alias /static/ /home/<user>/public_html/<url>/AntycWebsite/static/
 
         <Directory /home/<user>/public_html/<url>/AntycWebsite/static>
             Require all granted
         </Directory>
-        <Directory /home/<user>/public_html/<url>/AntycWebsite/media>
-            Require all granted
-        </Directory>
+        #<Directory /home/<user>/public_html/<url>/AntycWebsite/media>
+            #Require all granted
+        #</Directory>
 
         WSGIScriptAlias / /home/<user>/public_html/<url>/AntycWebsite/antyc_website/wsgi.py
         WSGIDaemonProcess <url>
