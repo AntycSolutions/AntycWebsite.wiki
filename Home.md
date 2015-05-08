@@ -70,7 +70,7 @@ Prod deployment:
 * // Enable user uploads via apache user `chgrp -R www-data media/`
 * `python3 manage.py collectstatic`
 * Add SSL files
-* Create `apache2/sites-available/<url>.conf` See [wiki page](https://github.com/AntycSolutions/AntycWebsite/wiki/Apache2-sites-available-template.conf) for content
+* Create `apache2/sites-available/<url>.conf` See [wiki page](https://github.com/AntycSolutions/AntycWebsite/wiki/Apache2-sites-available-prod-template.conf) for content
 * `a2enmod ssl`
 * `a2enmod rewrite`
 * `a2ensite <url>`
