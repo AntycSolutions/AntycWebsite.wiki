@@ -27,7 +27,7 @@ Devl deployment:
 * // `./sync.sh`
 * `./run.sh `
 
-Prod/Test deployment:
+Test deployment:
 * Create PostgreSQL database
     * Login with user postgres, run postgresql `psql`
     * Create perfectarchorthotics database `CREATE DATABASE <database>;`
@@ -41,12 +41,38 @@ Prod/Test deployment:
 * `git clone https://github.com/AntycSolutions/AntycWebsite`
 * `cd AntycWebsite`
 * Update `<environment>_settings.py` from file
-* // `./sync.sh` (THIS WILL RUN THE POPULATE SCRIPT)
-    * If you do not want to run populate script, then run `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
+* `./sync.sh`
+    * Alternate: `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
 * // Enable user uploads via apache user `chown -R www-data media/`
 * // Enable user uploads via apache user `chgrp -R www-data media/`
 * `python3 manage.py collectstatic`
+* Create `apache2/sites-available/<url>.conf` See [wiki page](https://github.com/AntycSolutions/AntycWebsite/wiki/Apache2-sites-available-test-template.conf) for content
+* `a2ensite <url>`
+* `service apache2 restart`
+
+Prod deployment:
+* Create PostgreSQL database
+    * Login with user postgres, run postgresql `psql`
+    * Create perfectarchorthotics database `CREATE DATABASE <database>;`
+    * Create django user `CREATE USER <djangouser> WITH PASSWORD '<password>';`
+    * Grant privileges to django user `GRANT ALL PRIVILEGES ON database <database> TO <djangouser>;`
+* Create directory for websites `mkdir public_html`
+* `cd public_html`
+* Create directory for project `mkdir <url>`
+* `cd <url>`
+* Create environment file `touch <environment>`
+* `git clone https://github.com/AntycSolutions/AntycWebsite`
+* `cd AntycWebsite`
+* Update `<environment>_settings.py` from file
+* `./sync.sh`
+    * Alternate: `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
+* // Enable user uploads via apache user `chown -R www-data media/`
+* // Enable user uploads via apache user `chgrp -R www-data media/`
+* `python3 manage.py collectstatic`
+* Add SSL files
 * Create `apache2/sites-available/<url>.conf` See [wiki page](https://github.com/AntycSolutions/AntycWebsite/wiki/Apache2-sites-available-template.conf) for content
+* `a2enmod ssl`
+* `a2enmod rewrite`
 * `a2ensite <url>`
 * `service apache2 restart`
 
