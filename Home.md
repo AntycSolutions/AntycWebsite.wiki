@@ -72,6 +72,7 @@ Prod deployment:
 * Add SSL files
 * Create `apache2/sites-available/<url>.conf` See [wiki page](https://github.com/AntycSolutions/AntycWebsite/wiki/Apache2-sites-available-prod-template.conf) for content
 * `a2enmod ssl`
+* `a2enmod headers`
 * `a2enmod rewrite`
 * `a2ensite <url>`
 * `service apache2 restart`
