@@ -8,16 +8,10 @@
 
     <VirtualHost *:443>
         # SSL
-        SSLEngine on
-        SSLProtocol all -SSLv2
-        SSLCipherSuite ALL:!ADH:!EXPORT:!SSLv2:RC4+RSA:+HIGH:+MEDIUM               
-
-        SSLCertificateFile /etc/apache2/ssl/<crt>
-        SSLCertificateKeyFile /etc/apache2/ssl/<key>
-        SSLCertificateChainFile /etc/apache2/ssl/<chain>
+        <ssl>
 
         # HSTS
-        Header add Strict-Transport-Security "max-age=15768000"
+        <hsts>
 
         # Wildcard subdomain redirect
         RewriteEngine On
