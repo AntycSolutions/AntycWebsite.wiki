@@ -3,7 +3,7 @@
         ServerAlias *.<url> <cloud url> <ip>
         ServerAdmin <email>
         
-        Redirect permanent / https://<url>/
+        Redirect / https://<url>/
     </Virtualhost>
 
     <VirtualHost *:443>
