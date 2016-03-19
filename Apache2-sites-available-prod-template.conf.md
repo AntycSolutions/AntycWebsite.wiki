@@ -38,7 +38,7 @@
         #</Directory>
 
         WSGIScriptAlias / /home/<user>/public_html/<url>/AntycWebsite/antyc_website/wsgi.py
-        WSGIDaemonProcess <url>
+        WSGIDaemonProcess <url> python-path=/home/<user>/public_html/<url>/AntycWebsite:/home/<user>/public_html/<url>/venv_antyc_website/lib/python3.4/site-packages
         WSGIProcessGroup <url>
         <Directory /home/<user>/public_html/<url>/AntycWebsite/antyc_website>
         <Files wsgi.py>
