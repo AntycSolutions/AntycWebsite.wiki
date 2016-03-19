@@ -19,7 +19,7 @@
         RewriteCond %{HTTP_HOST} <ip> [OR]
         RewriteCond %{HTTP_HOST} <cloud url>
         RewriteCond %{HTTPS} =on
-        RewriteRule (.*) https://<url>/ [R=301,L]
+        RewriteRule (.*) https://<url>/ [R,L]
 
         ServerName <url>
         ServerAlias www.<url>
