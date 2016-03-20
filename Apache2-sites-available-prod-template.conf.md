@@ -21,6 +21,12 @@
         RewriteCond %{HTTPS} =on
         RewriteRule (.*) https://<url>/ [R,L]
 
+        # CSP
+        <CSP>
+
+        # MIME
+        <MIME>
+
         ServerName <url>
         ServerAlias www.<url>
         ServerAdmin <email>
