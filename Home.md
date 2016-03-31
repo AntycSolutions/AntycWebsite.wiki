@@ -7,7 +7,7 @@ Technologies Used [environment]:
 * Python 3.4 `apt-get install python3`
 * // Removed, Python 3.4+ has pip // Pip `apt-get install python3-pip`
 * Django 1.8 `pip3 install django==1.8.11`
-* django-pipeline `pip3 install django-pipeline==1.6.7
+* django-pipeline `pip3 install django-pipeline==1.6.7`
 * psycopg2 `pip3 install psycopg2` [test/prod]
 * Bootstrap 3 (in repo)
 * SQLite (comes with django) [devl]
