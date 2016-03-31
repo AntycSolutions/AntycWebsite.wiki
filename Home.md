@@ -1,7 +1,7 @@
 Welcome to the Antyc Website wiki!
 
 Technologies Used [environment]:
-* Windows Azure [test/prod]
+* Azure [test/prod]
 * Ubuntu 14.04 [test/prod]
 * Git `apt-get install git`
 * Python 3.4 `apt-get install python3`
