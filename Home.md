@@ -1,21 +1,23 @@
 Welcome to the Antyc Website wiki!
 
-Technologies Used (installation) [environment]:
+Technologies Used [environment]:
 * Windows Azure [test/prod]
 * Ubuntu 14.04 [test/prod]
-* Git (apt-get install git)
+* Git `apt-get install git`
 * Python 3.4 `apt-get install python3`
 * // Removed, Python 3.4+ has pip // Pip `apt-get install python3-pip`
-* Django 1.7 `pip3 install django==1.7.7`
-* Bootstrap3 (in repo)
+* Django 1.8 `pip3 install django==1.8.11`
+* django-pipeline `pip3 install django-pipeline==1.6.7
+* psycopg2 `pip3 install psycopg2` [test/prod]
+* Bootstrap 3 (in repo)
 * SQLite (comes with django) [devl]
 * PostgreSQL `apt-get install postgresql; passwd postgres` [test/prod]
-* Python-PostgreSQL Database Adapter `apt-get install python3-psycopg2` [test/prod]
 * Apache 2.4 `apt-get install apache2`  [test/prod]
     * Edit apache2.conf, add the following lines:
     * `# stop warning on apache2 restart`<br>
        `ServerName localhost`
 * Mod_WSGI 3.4 `apt-get install apache2-mpm-worker; apt-get install apache2-threaded-dev; apt-get install libapache2-mod-wsgi-py3` [test/prod]
+* fail2ban `apt-get install fail2ban` [test/prod]
 
 Devl deployment:
 * Create directory for project `mkdir AntycWebsiteDevl`
@@ -24,8 +26,8 @@ Devl deployment:
 * `git clone https://github.com/AntycSolutions/AntycWebsite`
 * `cd AntycWebsite`
 * Update `<environment>_settings.py` from file
-* // `./sync.sh`
-* `./run.sh `
+* `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
+* `./run.sh`
 
 Test deployment:
 * Create PostgreSQL database
@@ -41,8 +43,7 @@ Test deployment:
 * `git clone https://github.com/AntycSolutions/AntycWebsite`
 * `cd AntycWebsite`
 * Update `<environment>_settings.py` from file
-* `./sync.sh`
-    * Alternate: `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
+* `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
 * // Enable user uploads via apache user `chown -R www-data media/`
 * // Enable user uploads via apache user `chgrp -R www-data media/`
 * `python3 manage.py collectstatic`
@@ -64,8 +65,7 @@ Prod deployment:
 * `git clone https://github.com/AntycSolutions/AntycWebsite`
 * `cd AntycWebsite`
 * Update `<environment>_settings.py` from file
-* `./sync.sh`
-    * Alternate: `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
+* `python3 manage.py makemigrations; python3 manage.py migrate; python3 manage.py createsuperuser`
 * // Enable user uploads via apache user `chown -R www-data media/`
 * // Enable user uploads via apache user `chgrp -R www-data media/`
 * `python3 manage.py collectstatic`
